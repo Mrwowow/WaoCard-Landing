@@ -61,7 +61,9 @@ const sections: PolicySection[] = [
     items: [
       { term: 'What we keep', text: 'The app sends your step totals for the last seven days. We store the date and total only for days when you reach the step goal, currently 10,000 steps. Totals for other days are not stored.' },
       { term: 'Who sees it', text: 'Only you see your step counts. If you share your goal or join a Fit Squad, others see how many goal days you have reached.' },
-      { term: 'Gym and body goals', text: 'If you link a gym membership, we use your check-ins at that gym. If you set a body goal, your measurements are shown only to you in WaoCard.' },
+      { term: 'Gym check-ins', text: 'If you link a gym membership, we use your check-ins at that gym to show your sessions and streaks, track your goals and award points.' },
+      { term: 'Weight and body goals', text: 'Your gym may record your weight and other body measurements in its own WaoBiz records. If you link your membership and set a target weight, we store your target and starting weight, and read your latest weight from your gym’s records to show your progress and award points. Your gym’s authorised staff can see the measurements it records. Other WaoCard users never see your weight. If you share your goal, they see only your progress as a percentage. We do not sell weight data or use it for advertising.' },
+      { term: 'Deleting weight data', text: 'We keep your past goals until you ask us to delete them. Email us to delete your goal data. For measurements held by your gym, you can also contact the gym.' },
       { term: 'What we never do', text: 'We do not sell step data, use it for advertising, share it with businesses on WaoCard, or use it for decisions about credit, insurance or eligibility.' },
       { term: 'Turning it off', text: 'Remove step permission in Health Connect on Android, or in Apple Health under your profile, Apps, WaoCard on iPhone. Email us to delete step data we already hold.' },
     ],
