@@ -86,7 +86,7 @@ export default function Footer() {
             <ul className="space-y-3">
               <li><Link href="#help"><span className="text-gray-400 hover:text-[#FF9500] transition-colors">Help Center</span></Link></li>
               <li><Link href="#community"><span className="text-gray-400 hover:text-[#FF9500] transition-colors">Community</span></Link></li>
-              <li><Link href="#terms"><span className="text-gray-400 hover:text-[#FF9500] transition-colors">Terms of Service</span></Link></li>
+              <li><Link href="/terms"><span className="text-gray-400 hover:text-[#FF9500] transition-colors">Terms of Service</span></Link></li>
               <li><Link href="/privacy"><span className="text-gray-400 hover:text-[#FF9500] transition-colors">Privacy Policy</span></Link></li>
               <li><Link href="#compliance"><span className="text-gray-400 hover:text-[#FF9500] transition-colors">Compliance</span></Link></li>
             </ul>
@@ -100,7 +100,7 @@ export default function Footer() {
             </div>
             
             <div className="flex gap-6 text-gray-500 text-sm">
-              <Link href="#terms"><span className="hover:text-[#FF9500] transition-colors">Terms</span></Link>
+              <Link href="/terms"><span className="hover:text-[#FF9500] transition-colors">Terms</span></Link>
               <Link href="/privacy"><span className="hover:text-[#FF9500] transition-colors">Privacy</span></Link>
               <Link href="#cookies"><span className="hover:text-[#FF9500] transition-colors">Cookies</span></Link>
             </div>
