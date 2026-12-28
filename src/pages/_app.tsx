@@ -9,7 +9,7 @@ function MyApp({ Component, pageProps }: AppProps) {
     <AuthProvider>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="description" content="WaoCard - The leading digital wallet platform in Africa" />
+        <meta key="description" name="description" content="WaoCard - The leading digital wallet platform in Africa" />
         <meta name="keywords" content="wallet, digital wallet, Africa, payments, financial inclusion" />
         <meta name="theme-color" content="#FF9500" />
         <link rel="icon" href="/favicon.ico" />
