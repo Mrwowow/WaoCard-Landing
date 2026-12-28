@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 import MobileMenu from '@/components/MobileMenu';
 
 export const COMPANY = 'WaoCard Technologies Limited';
-const CONTACT_EMAIL = 'support@waobiz.com';
+const CONTACT_EMAIL = 'support@waocard.com';
 
 export const ContactLink = () => (
   <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#FF9500] underline underline-offset-4 hover:text-[#FFB649]">
