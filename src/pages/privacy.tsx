@@ -6,7 +6,7 @@ import MobileMenu from '@/components/MobileMenu';
 
 // Keep this in step with the platform policy in the WaoBiz repo
 // (lib/platform-legal.ts), which also covers the WaoCard app.
-const COMPANY = 'WaoBiz Technologies';
+const COMPANY = 'WaoCard Technologies Limited';
 const CONTACT_EMAIL = 'support@waobiz.com';
 const LAST_UPDATED = 'December 28, 2026';
 
