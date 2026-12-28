@@ -20,6 +20,14 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Environment variables
+
+The event pages sign in to the events API from the server. Set these in `.env.local` and in Vercel, and never prefix them with `NEXT_PUBLIC_`:
+
+- `WAOCARD_API_SERVER_KEY`
+- `WAOCARD_API_USERNAME`
+- `WAOCARD_API_PASSWORD`
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
