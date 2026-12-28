@@ -1,31 +1,9 @@
-import { useState, useEffect, ReactNode } from 'react';
-import Head from 'next/head';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
-import MobileMenu from '@/components/MobileMenu';
+import Link from 'next/link';
+import LegalPage, { COMPANY, ContactLink, LegalSection } from '@/components/LegalPage';
 
 // Keep this in step with the platform policy in the WaoBiz repo
 // (lib/platform-legal.ts), which also covers the WaoCard app.
-const COMPANY = 'WaoCard Technologies Limited';
-const CONTACT_EMAIL = 'support@waobiz.com';
-const LAST_UPDATED = 'December 28, 2026';
-
-const ContactLink = () => (
-  <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#FF9500] underline underline-offset-4 hover:text-[#FFB649]">
-    {CONTACT_EMAIL}
-  </a>
-);
-
-interface PolicySection {
-  id: string;
-  title: string;
-  intro?: ReactNode;
-  // `term` is the bold lead-in of a list item.
-  items?: { term: string; text: ReactNode }[];
-  outro?: ReactNode;
-}
-
-const sections: PolicySection[] = [
+const sections: LegalSection[] = [
   {
     id: 'collect',
     title: 'Information we collect',
@@ -142,70 +120,22 @@ const sections: PolicySection[] = [
 ];
 
 export default function Privacy() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
-    <div className="min-h-screen">
-      <Head>
-        <title>Privacy Policy | WaoCard</title>
-        <meta
-          key="description"
-          name="description"
-          content="What information WaoCard collects, how it is used and shared, and the choices you have."
-        />
-      </Head>
-
-      <Header scrolled={scrolled} toggleMobileMenu={() => setMobileMenuOpen(!mobileMenuOpen)} />
-      <MobileMenu isOpen={mobileMenuOpen} onClose={() => setMobileMenuOpen(false)} />
-
-      <main className="mx-auto max-w-3xl px-6 pt-12 pb-24 leading-relaxed text-[rgba(255,255,255,0.75)]">
-        <h1 className="text-4xl md:text-5xl font-bold text-white">Privacy Policy</h1>
-        <p className="mt-4 text-sm text-[rgba(255,255,255,0.6)]">
-          {COMPANY} · Last updated {LAST_UPDATED}
-        </p>
-        <p className="mt-8 text-lg">
+    <LegalPage
+      title="Privacy Policy"
+      description="What information WaoCard collects, how it is used and shared, and the choices you have."
+      lastUpdated="December 28, 2026"
+      intro={
+        <>
           This policy explains what {COMPANY} (“we”, “us”) collects when you use the WaoCard app and this
-          website, why we collect it, who we share it with, and the choices you have.
-        </p>
-
-        <nav aria-label="On this page" className="mt-10 border-y border-[rgba(255,255,255,0.1)] py-6">
-          <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
-            {sections.map((section) => (
-              <li key={section.id}>
-                <a href={`#${section.id}`} className="inline-block py-1 hover:text-[#FF9500] transition-colors">
-                  {section.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {sections.map((section) => (
-          <section key={section.id} id={section.id} className="mt-12 scroll-mt-28">
-            <h2 className="text-2xl font-bold text-white">{section.title}</h2>
-            {section.intro && <p className="mt-4">{section.intro}</p>}
-            {section.items && (
-              <ul className="mt-4 list-disc space-y-3 pl-5 marker:text-[#FF9500]">
-                {section.items.map((item) => (
-                  <li key={item.term}>
-                    <strong className="font-semibold text-white">{item.term}.</strong> {item.text}
-                  </li>
-                ))}
-              </ul>
-            )}
-            {section.outro && <p className="mt-4">{section.outro}</p>}
-          </section>
-        ))}
-      </main>
-
-      <Footer />
-    </div>
+          website, why we collect it, who we share it with, and the choices you have. See also our{' '}
+          <Link href="/terms" className="text-[#FF9500] underline underline-offset-4 hover:text-[#FFB649]">
+            Terms of Service
+          </Link>
+          .
+        </>
+      }
+      sections={sections}
+    />
   );
 }
