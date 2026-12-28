@@ -1,6 +1,14 @@
 // utils/api.ts
 import { Event, EventOrganizer, EventUser } from '@/types/event';
 
+// Server only: call these from getServerSideProps, getStaticProps or an API
+// route, never from a component. They sign in with a private account.
+const requireEnv = (name: string): string => {
+  const value = process.env[name];
+  if (!value) throw new Error(`${name} is not set`);
+  return value;
+};
+
 // Add explicit types for API responses
 interface AuthResponse {
   api_status?: number;
@@ -40,9 +48,9 @@ export interface ApiEvent extends Omit<Event, 'user_data'> {
 // Authentication
 export const getAccessToken = async (): Promise<AuthResponse> => {
   const formdata = new FormData();
-  formdata.append("server_key", "105b1bb6bb635934dc758a8831a201ac");
-  formdata.append("username", "admin");
-  formdata.append("password", "Possible@2025");
+  formdata.append("server_key", requireEnv("WAOCARD_API_SERVER_KEY"));
+  formdata.append("username", requireEnv("WAOCARD_API_USERNAME"));
+  formdata.append("password", requireEnv("WAOCARD_API_PASSWORD"));
   formdata.append("device_type", "windows");
 
   try {
@@ -66,7 +74,7 @@ export const getAccessToken = async (): Promise<AuthResponse> => {
 // Get all events
 export const getEvents = async (accessToken: string): Promise<Event[]> => {
   const formdata = new FormData();
-  formdata.append("server_key", "105b1bb6bb635934dc758a8831a201ac");
+  formdata.append("server_key", requireEnv("WAOCARD_API_SERVER_KEY"));
   formdata.append("fetch", "events");
   
   try {
@@ -187,7 +195,7 @@ const getSampleEvent = (eventId: string): Event => {
 async function getEventDirectly(accessToken: string, eventId: string): Promise<Event | null> {
   
   const formdata = new FormData();
-  formdata.append("server_key", "105b1bb6bb635934dc758a8831a201ac");
+  formdata.append("server_key", requireEnv("WAOCARD_API_SERVER_KEY"));
   // Support both parameter naming conventions
   formdata.append("event_id", eventId);
   formdata.append("id", eventId);
@@ -246,7 +254,7 @@ export const updateEventAttendance = async (
   status: 'going' | 'interested' | 'none'
 ): Promise<boolean> => {
   const formdata = new FormData();
-  formdata.append("server_key", "105b1bb6bb635934dc758a8831a201ac");
+  formdata.append("server_key", requireEnv("WAOCARD_API_SERVER_KEY"));
   formdata.append("event_id", eventId);
   formdata.append("going", status === 'going' ? '1' : '0');
   formdata.append("interested", status === 'interested' ? '1' : '0');
@@ -274,7 +282,7 @@ export const getEventAttendees = async (
   eventId: string
 ): Promise<EventUser[]> => {
   const formdata = new FormData();
-  formdata.append("server_key", "105b1bb6bb635934dc758a8831a201ac");
+  formdata.append("server_key", requireEnv("WAOCARD_API_SERVER_KEY"));
   formdata.append("event_id", eventId);
   
   try {

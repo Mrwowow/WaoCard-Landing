@@ -10,7 +10,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import MobileMenu from '@/components/MobileMenu';
 import GoogleMap from '@/components/GoogleMap';
-import { getAccessToken, getEventById, getEvents, getEventAttendees, getSimilarEvents } from '@/utils/api';
+import { getAccessToken, getEventById, getEvents } from '@/utils/api';
+import type { RelatedEventData } from '@/pages/api/events/[id]/related';
 import { Event, EventUser } from '@/types/event';
 
 interface AuthContextType {
@@ -249,32 +250,11 @@ const EventDetailPage: React.FC<EventDetailPageProps> = ({ event, error, debug }
           setAttendeesLoading(true);
           setSimilarEventsLoading(true);
           
-          try {
-            // Get access token
-            const tokenResponse = await getAccessToken();
-            
-            if (tokenResponse && tokenResponse.access_token) {
-              const accessToken = tokenResponse.access_token;
-              
-              // Try to fetch attendees
-              try {
-                const attendeeData = await getEventAttendees(accessToken, event.id);
-                setAttendees(attendeeData);
-              } catch (attendeeError) {
-                console.error("Error fetching attendees:", attendeeError);
-              }
-              
-              // Try to fetch similar events
-              try {
-                const similarEventsData = await getSimilarEvents(accessToken, event.id);
-                setSimilarEvents(similarEventsData);
-              } catch (eventsError) {
-                console.error("Error fetching similar events:", eventsError);
-              }
-            }
-          } catch (tokenError) {
-            console.error("Error getting access token:", tokenError);
-          }
+          const response = await fetch(`/api/events/${encodeURIComponent(event.id)}/related`);
+          if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+          const data: RelatedEventData = await response.json();
+          setAttendees(data.attendees);
+          setSimilarEvents(data.similarEvents);
         } catch (error) {
           console.error("Error fetching event data:", error);
         } finally {
